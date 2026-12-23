@@ -1,0 +1,7 @@
+node_modules/
+dist/
+*.local
+.DS_Store
+artifacts/*.mp4
+artifacts/*.stl
+artifacts/*.png
