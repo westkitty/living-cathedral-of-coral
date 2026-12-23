@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>The Living Cathedral of Coral — 3D Differential Growth Studio</title>
+  </head>
+  <body>
+    <div id="viewport" aria-label="3D Coral Sculpture Viewport"></div>
+
+    <!-- Top-Left Title & Live Telemetry -->
+    <header class="hud-header">
+      <div class="brand-card">
+        <div class="brand-eyebrow">3D DIFFERENTIAL GROWTH STUDIO</div>
+        <h1>The Living Cathedral of Coral</h1>
+        <div class="telemetry-row" id="telemetry-row">
+          <span class="pill" id="stat-mode">Specimen</span>
+          <span class="pill"><strong id="stat-faces">0</strong> faces</span>
+          <span class="pill"><strong id="stat-verts">0</strong> verts</span>
+          <span class="pill" id="stat-step-wrap">step <strong id="stat-step">0</strong></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile / Compact Drawer Toggle -->
+    <button id="drawer-toggle" class="drawer-toggle" type="button" aria-expanded="true" aria-controls="studio-drawer">
+      <span class="toggle-dot"></span>
+      <span id="drawer-toggle-label">Studio Controls</span>
+    </button>
+
+    <!-- Glassmorphic Studio Drawer -->
+    <aside id="studio-drawer" class="studio-drawer" aria-label="Coral Growth Controls">
+      <section class="panel-section">
+        <div class="section-label">Pre-Computed Gallery Specimens</div>
+        <div class="specimen-grid">
+          <button type="button" class="specimen-btn active" data-specimen="ruffled-sea-fan">
+            <span class="swatch" style="background: linear-gradient(135deg, #d9385c, #ffc26b)"></span>
+            <span>
+              <strong>Ruffled Sea Fan</strong>
+              <small>18.3k faces · Ready</small>
+            </span>
+          </button>
+          <button type="button" class="specimen-btn" data-specimen="brain-coral">
+            <span class="swatch" style="background: linear-gradient(135deg, #c2544a, #fdb985)"></span>
+            <span>
+              <strong>Brain Coral</strong>
+              <small>18.5k faces · Ready</small>
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <section class="panel-section">
+        <div class="section-label">Live Biological Presets</div>
+        <div id="preset-grid" class="preset-grid"></div>
+        <p id="preset-tagline" class="preset-tagline"></p>
+      </section>
+
+      <section class="panel-section">
+        <div class="section-label">Live Growth Simulation</div>
+        <div class="action-row">
+          <button id="btn-grow" type="button" class="btn btn-primary">Grow Live from Seed</button>
+          <button id="btn-reset" type="button" class="btn btn-ghost">Reset Seed</button>
+        </div>
+        <div class="toggle-row">
+          <label class="switch-label">
+            <input id="chk-auto-orbit" type="checkbox" checked />
+            <span>Auto-Orbit Camera</span>
+          </label>
+          <label class="switch-label">
+            <input id="chk-current-mode" type="checkbox" />
+            <span>Highlight Current</span>
+          </label>
+        </div>
+      </section>
+
+      <section class="panel-section">
+        <div class="section-header-row">
+          <div class="section-label">Redirect Current</div>
+          <span id="current-readout" class="mono-tag">X 0.58 · Y 0.68 · Z 0.15</span>
+        </div>
+        <div class="current-controls">
+          <div id="current-pad" class="current-pad" role="slider" aria-label="Drag to redirect horizontal ocean current" tabindex="0">
+            <div class="pad-ring"></div>
+            <div class="pad-cross-h"></div>
+            <div class="pad-cross-v"></div>
+            <div id="current-puck" class="current-puck"></div>
+          </div>
+          <div class="current-side">
+            <label class="slider-label">
+              <span>Upward Lift</span>
+              <input id="current-lift" type="range" min="-0.3" max="1.1" step="0.05" value="0.68" />
+            </label>
+            <p class="hint-text">Drag the compass to bend nutrient currents and steer live coral growth.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel-section export-section">
+        <div class="section-label">3D Print Export (Watertight Binary STL)</div>
+        <label class="switch-label">
+          <input id="chk-flatten-base" type="checkbox" checked />
+          <span>Auto-Flatten Base for Print Bed</span>
+        </label>
+        <button id="btn-export-stl" type="button" class="btn btn-accent">
+          Export Watertight STL (.stl)
+        </button>
+        <div id="export-status" class="export-status" aria-live="polite"></div>
+      </section>
+    </aside>
+
+    <!-- Bottom Quick Bar for Phone Portrait -->
+    <nav class="mobile-quickbar" aria-label="Quick Actions">
+      <button id="mob-grow" type="button" class="qbtn qbtn-primary">Grow Live</button>
+      <button id="mob-current" type="button" class="qbtn">Current</button>
+      <button id="mob-stl" type="button" class="qbtn">Export STL</button>
+    </nav>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
